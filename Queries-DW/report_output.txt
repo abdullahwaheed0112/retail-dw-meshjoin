@@ -1,0 +1,827 @@
+========================================================================
+  DW ANALYSIS -- OLAP queries Q1..Q20
+  database : dwh_project@localhost
+  run at   : 2026-11-12 19:11:19
+  facts    : 397884   (event_time 2010-12-01 08:26:00 .. 2011-12-09 12:50:00)
+========================================================================
+
+========================================================================
+  Q1: Top revenue-generating products on weekdays and weekends with monthly drill-down
+========================================================================
+  rows: 106   (25350 ms)
++----------+--------------+------------+------------------------------------+--------------+----------+---------------+
+| day_type | product_rank | product_id | product_name                       | revenue_2011 | month_no | month_revenue |
++----------+--------------+------------+------------------------------------+--------------+----------+---------------+
+| Weekday  | 1            | 23843      | PAPER CRAFT , LITTLE BIRDIE        | 168469.60    | 12       | 168469.60     |
+| Weekday  | 2            | 22423      | REGENCY CAKESTAND 3 TIER           | 115243.15    | 1        | 9844.65       |
+| Weekday  | 2            | 22423      | REGENCY CAKESTAND 3 TIER           | 115243.15    | 2        | 8667.60       |
+| Weekday  | 2            | 22423      | REGENCY CAKESTAND 3 TIER           | 115243.15    | 3        | 13363.70      |
+| Weekday  | 2            | 22423      | REGENCY CAKESTAND 3 TIER           | 115243.15    | 4        | 12130.50      |
+| Weekday  | 2            | 22423      | REGENCY CAKESTAND 3 TIER           | 115243.15    | 5        | 10980.85      |
+| Weekday  | 2            | 22423      | REGENCY CAKESTAND 3 TIER           | 115243.15    | 6        | 7668.10       |
+| Weekday  | 2            | 22423      | REGENCY CAKESTAND 3 TIER           | 115243.15    | 7        | 11043.00      |
+| Weekday  | 2            | 22423      | REGENCY CAKESTAND 3 TIER           | 115243.15    | 8        | 8568.00       |
+| Weekday  | 2            | 22423      | REGENCY CAKESTAND 3 TIER           | 115243.15    | 9        | 7435.83       |
+| Weekday  | 2            | 22423      | REGENCY CAKESTAND 3 TIER           | 115243.15    | 10       | 11098.05      |
+| Weekday  | 2            | 22423      | REGENCY CAKESTAND 3 TIER           | 115243.15    | 11       | 10025.34      |
+| Weekday  | 2            | 22423      | REGENCY CAKESTAND 3 TIER           | 115243.15    | 12       | 4417.53       |
+| Weekday  | 3            | 85123A     | WHITE HANGING HEART T-LIGHT HOLDER | 83083.35     | 1        | 14175.45      |
+| Weekday  | 3            | 85123A     | WHITE HANGING HEART T-LIGHT HOLDER | 83083.35     | 2        | 4642.25       |
+| Weekday  | 3            | 85123A     | WHITE HANGING HEART T-LIGHT HOLDER | 83083.35     | 3        | 4634.20       |
+| Weekday  | 3            | 85123A     | WHITE HANGING HEART T-LIGHT HOLDER | 83083.35     | 4        | 9109.70       |
+| Weekday  | 3            | 85123A     | WHITE HANGING HEART T-LIGHT HOLDER | 83083.35     | 5        | 9385.82       |
+| Weekday  | 3            | 85123A     | WHITE HANGING HEART T-LIGHT HOLDER | 83083.35     | 6        | 3683.15       |
+| Weekday  | 3            | 85123A     | WHITE HANGING HEART T-LIGHT HOLDER | 83083.35     | 7        | 7413.17       |
+| Weekday  | 3            | 85123A     | WHITE HANGING HEART T-LIGHT HOLDER | 83083.35     | 8        | 4955.35       |
+| Weekday  | 3            | 85123A     | WHITE HANGING HEART T-LIGHT HOLDER | 83083.35     | 9        | 6087.95       |
+| Weekday  | 3            | 85123A     | WHITE HANGING HEART T-LIGHT HOLDER | 83083.35     | 10       | 3725.79       |
+| Weekday  | 3            | 85123A     | WHITE HANGING HEART T-LIGHT HOLDER | 83083.35     | 11       | 13142.98      |
+| Weekday  | 3            | 85123A     | WHITE HANGING HEART T-LIGHT HOLDER | 83083.35     | 12       | 2127.54       |
+| Weekday  | 4            | 23166      | MEDIUM CERAMIC TOP STORAGE JAR     | 80718.22     | 1        | 77183.60      |
+| Weekday  | 4            | 23166      | MEDIUM CERAMIC TOP STORAGE JAR     | 80718.22     | 5        | 835.29        |
+| Weekday  | 4            | 23166      | MEDIUM CERAMIC TOP STORAGE JAR     | 80718.22     | 6        | 377.26        |
+| Weekday  | 4            | 23166      | MEDIUM CERAMIC TOP STORAGE JAR     | 80718.22     | 7        | 317.18        |
+| Weekday  | 4            | 23166      | MEDIUM CERAMIC TOP STORAGE JAR     | 80718.22     | 8        | 479.84        |
+| Weekday  | 4            | 23166      | MEDIUM CERAMIC TOP STORAGE JAR     | 80718.22     | 9        | 386.01        |
+| Weekday  | 4            | 23166      | MEDIUM CERAMIC TOP STORAGE JAR     | 80718.22     | 10       | 254.92        |
+| Weekday  | 4            | 23166      | MEDIUM CERAMIC TOP STORAGE JAR     | 80718.22     | 11       | 680.61        |
+| Weekday  | 4            | 23166      | MEDIUM CERAMIC TOP STORAGE JAR     | 80718.22     | 12       | 203.51        |
+| Weekday  | 5            | 85099B     | JUMBO BAG RED RETROSPOT            | 76265.62     | 1        | 4274.40       |
+| Weekday  | 5            | 85099B     | JUMBO BAG RED RETROSPOT            | 76265.62     | 2        | 4918.05       |
+| Weekday  | 5            | 85099B     | JUMBO BAG RED RETROSPOT            | 76265.62     | 3        | 8311.63       |
+| Weekday  | 5            | 85099B     | JUMBO BAG RED RETROSPOT            | 76265.62     | 4        | 3651.96       |
+| Weekday  | 5            | 85099B     | JUMBO BAG RED RETROSPOT            | 76265.62     | 5        | 5979.92       |
+| Weekday  | 5            | 85099B     | JUMBO BAG RED RETROSPOT            | 76265.62     | 6        | 5987.54       |
++----------+--------------+------------+------------------------------------+--------------+----------+---------------+
+  ... 66 more rows
+
+========================================================================
+  Q2: Customer demographics by purchase amount with city category
+========================================================================
+  rows: 59   (2742 ms)
++--------+-----------+---------------+-----------+-----------------+
+| gender | age_group | city_category | customers | purchase_amount |
++--------+-----------+---------------+-----------+-----------------+
+| Female | 0-17      | A             | 97        | 457410.17       |
+| Female | 0-17      | B             | 95        | 153483.38       |
+| Female | 0-17      | C             | 98        | 179340.65       |
+| Female | 0-17      | ALL           | 290       | 790234.20       |
+| Female | 18-25     | A             | 102       | 121289.80       |
+| Female | 18-25     | B             | 101       | 205022.56       |
+| Female | 18-25     | C             | 96        | 134773.51       |
+| Female | 18-25     | ALL           | 299       | 461085.87       |
+| Female | 26-35     | A             | 118       | 291228.78       |
+| Female | 26-35     | B             | 106       | 124578.85       |
+| Female | 26-35     | C             | 128       | 414832.97       |
+| Female | 26-35     | ALL           | 352       | 830640.60       |
+| Female | 36-45     | A             | 98        | 170808.68       |
+| Female | 36-45     | B             | 89        | 219413.90       |
+| Female | 36-45     | C             | 79        | 149577.25       |
+| Female | 36-45     | ALL           | 266       | 539799.83       |
+| Female | 46-50     | A             | 90        | 103306.06       |
+| Female | 46-50     | B             | 115       | 154394.22       |
+| Female | 46-50     | C             | 88        | 163687.35       |
+| Female | 46-50     | ALL           | 293       | 421387.63       |
+| Female | 51-55     | A             | 100       | 185896.79       |
+| Female | 51-55     | B             | 115       | 240516.95       |
+| Female | 51-55     | C             | 100       | 253216.69       |
+| Female | 51-55     | ALL           | 315       | 679630.43       |
+| Female | 55+       | A             | 110       | 282278.10       |
+| Female | 55+       | B             | 104       | 150290.29       |
+| Female | 55+       | C             | 110       | 172310.97       |
+| Female | 55+       | ALL           | 324       | 604879.36       |
+| Female | ALL       | ALL           | 2139      | 4327657.92      |
+| Male   | 0-17      | A             | 102       | 517838.61       |
+| Male   | 0-17      | B             | 114       | 212701.32       |
+| Male   | 0-17      | C             | 104       | 141376.76       |
+| Male   | 0-17      | ALL           | 320       | 871916.69       |
+| Male   | 18-25     | A             | 117       | 260327.16       |
+| Male   | 18-25     | B             | 105       | 220548.94       |
+| Male   | 18-25     | C             | 96        | 188495.87       |
+| Male   | 18-25     | ALL           | 318       | 669371.97       |
+| Male   | 26-35     | A             | 97        | 137592.56       |
+| Male   | 26-35     | B             | 100       | 199761.25       |
+| Male   | 26-35     | C             | 96        | 279868.51       |
++--------+-----------+---------------+-----------+-----------------+
+  ... 19 more rows
+
+========================================================================
+  Q3: Product category sales by occupation
+========================================================================
+  rows: 100   (3630 ms)
++------------------+------------+------------+-------------+
+| product_category | occupation | units_sold | total_sales |
++------------------+------------+------------+-------------+
+| Bags             | Clerk      | 64161      | 125285.86   |
+| Bags             | Other      | 68172      | 116877.77   |
+| Bags             | Student    | 64643      | 99282.52    |
+| Bags             | Teacher    | 63273      | 98282.87    |
+| Bags             | Homemaker  | 55530      | 95990.61    |
+| Bags             | Artist     | 60013      | 92015.76    |
+| Bags             | Executive  | 55632      | 85436.67    |
+| Bags             | Retail     | 43795      | 73897.08    |
+| Bags             | Healthcare | 40830      | 63637.98    |
+| Bags             | Engineer   | 36496      | 61433.79    |
+| Garden           | Clerk      | 131028     | 187506.74   |
+| Garden           | Other      | 60944      | 124717.17   |
+| Garden           | Homemaker  | 47729      | 114850.65   |
+| Garden           | Artist     | 67929      | 98865.28    |
+| Garden           | Executive  | 63896      | 96318.60    |
+| Garden           | Student    | 57798      | 93556.51    |
+| Garden           | Teacher    | 55243      | 87483.07    |
+| Garden           | Retail     | 46576      | 74155.91    |
+| Garden           | Healthcare | 41802      | 64101.67    |
+| Garden           | Engineer   | 35380      | 63169.77    |
+| Home Decor       | Clerk      | 58784      | 129721.90   |
+| Home Decor       | Teacher    | 67307      | 123248.31   |
+| Home Decor       | Student    | 68549      | 120893.00   |
+| Home Decor       | Artist     | 65695      | 116356.31   |
+| Home Decor       | Other      | 55212      | 114086.83   |
+| Home Decor       | Retail     | 47512      | 87928.63    |
+| Home Decor       | Executive  | 48756      | 86539.20    |
+| Home Decor       | Homemaker  | 46615      | 83963.28    |
+| Home Decor       | Engineer   | 39388      | 74653.25    |
+| Home Decor       | Healthcare | 36972      | 71291.53    |
+| Jewelry          | Student    | 152446     | 274824.01   |
+| Jewelry          | Clerk      | 64241      | 135566.25   |
+| Jewelry          | Artist     | 63276      | 103383.58   |
+| Jewelry          | Teacher    | 55756      | 96469.01    |
+| Jewelry          | Other      | 68697      | 94714.24    |
+| Jewelry          | Executive  | 60021      | 86710.14    |
+| Jewelry          | Homemaker  | 57434      | 75493.30    |
+| Jewelry          | Retail     | 45945      | 74386.45    |
+| Jewelry          | Healthcare | 39149      | 62486.87    |
+| Jewelry          | Engineer   | 36232      | 61933.76    |
++------------------+------------+------------+-------------+
+  ... 60 more rows
+
+========================================================================
+  Q4: Total purchases by gender and age group with quarterly trend
+========================================================================
+  rows: 14   (3115 ms)
++--------+-----------+-----------+-----------+-----------+-----------+------------+
+| gender | age_group | q1_2011   | q2_2011   | q3_2011   | q4_2011   | total_2011 |
++--------+-----------+-----------+-----------+-----------+-----------+------------+
+| Female | 0-17      | 148138.77 | 158565.44 | 249305.64 | 204747.00 | 760756.85  |
+| Female | 18-25     | 75183.10  | 83708.71  | 108758.12 | 169586.72 | 437236.65  |
+| Female | 26-35     | 241940.23 | 160682.87 | 175938.36 | 202053.89 | 780615.35  |
+| Female | 36-45     | 92724.94  | 113268.00 | 122946.13 | 168883.53 | 497822.60  |
+| Female | 46-50     | 76196.63  | 85072.92  | 114342.02 | 121371.83 | 396983.40  |
+| Female | 51-55     | 109841.80 | 178469.06 | 160044.89 | 185613.45 | 633969.20  |
+| Female | 55+       | 117152.73 | 124960.07 | 159928.91 | 176841.05 | 578882.76  |
+| Male   | 0-17      | 170315.35 | 163612.63 | 226613.03 | 252134.15 | 812675.16  |
+| Male   | 18-25     | 112184.51 | 137848.07 | 156919.94 | 193272.17 | 600224.69  |
+| Male   | 26-35     | 73874.06  | 94236.90  | 114852.25 | 300945.51 | 583908.72  |
+| Male   | 36-45     | 127883.14 | 190104.05 | 235649.68 | 265201.92 | 818838.79  |
+| Male   | 46-50     | 93563.49  | 120775.62 | 130729.13 | 148129.42 | 493197.66  |
+| Male   | 51-55     | 77453.29  | 88183.16  | 103865.71 | 130865.15 | 400367.31  |
+| Male   | 55+       | 95631.11  | 109521.11 | 138379.48 | 199683.17 | 543214.87  |
++--------+-----------+-----------+-----------+-----------+-----------+------------+
+
+========================================================================
+  Q5: Top occupations by product category sales
+========================================================================
+  rows: 50   (2411 ms)
++------------------+-----------------+------------+-------------+
+| product_category | occupation_rank | occupation | total_sales |
++------------------+-----------------+------------+-------------+
+| Bags             | 1               | Clerk      | 125285.86   |
+| Bags             | 2               | Other      | 116877.77   |
+| Bags             | 3               | Student    | 99282.52    |
+| Bags             | 4               | Teacher    | 98282.87    |
+| Bags             | 5               | Homemaker  | 95990.61    |
+| Garden           | 1               | Clerk      | 187506.74   |
+| Garden           | 2               | Other      | 124717.17   |
+| Garden           | 3               | Homemaker  | 114850.65   |
+| Garden           | 4               | Artist     | 98865.28    |
+| Garden           | 5               | Executive  | 96318.60    |
+| Home Decor       | 1               | Clerk      | 129721.90   |
+| Home Decor       | 2               | Teacher    | 123248.31   |
+| Home Decor       | 3               | Student    | 120893.00   |
+| Home Decor       | 4               | Artist     | 116356.31   |
+| Home Decor       | 5               | Other      | 114086.83   |
+| Jewelry          | 1               | Student    | 274824.01   |
+| Jewelry          | 2               | Clerk      | 135566.25   |
+| Jewelry          | 3               | Artist     | 103383.58   |
+| Jewelry          | 4               | Teacher    | 96469.01    |
+| Jewelry          | 5               | Other      | 94714.24    |
+| Kitchen          | 1               | Clerk      | 107928.52   |
+| Kitchen          | 2               | Teacher    | 100061.71   |
+| Kitchen          | 3               | Artist     | 94780.19    |
+| Kitchen          | 4               | Other      | 94435.21    |
+| Kitchen          | 5               | Student    | 88523.58    |
+| Other            | 1               | Artist     | 88486.67    |
+| Other            | 2               | Clerk      | 83999.93    |
+| Other            | 3               | Other      | 83764.45    |
+| Other            | 4               | Teacher    | 82383.00    |
+| Other            | 5               | Student    | 81085.99    |
+| Party            | 1               | Other      | 119488.27   |
+| Party            | 2               | Clerk      | 101477.90   |
+| Party            | 3               | Student    | 82859.34    |
+| Party            | 4               | Artist     | 81496.53    |
+| Party            | 5               | Teacher    | 81111.78    |
+| Seasonal Gifts   | 1               | Clerk      | 137097.29   |
+| Seasonal Gifts   | 2               | Artist     | 99054.61    |
+| Seasonal Gifts   | 3               | Student    | 97524.15    |
+| Seasonal Gifts   | 4               | Teacher    | 93442.88    |
+| Seasonal Gifts   | 5               | Executive  | 87520.03    |
++------------------+-----------------+------------+-------------+
+  ... 10 more rows
+
+========================================================================
+  Q6: City category performance by marital status with monthly breakdown
+========================================================================
+  rows: 36   (2117 ms)
++---------------+----------------+---------+----------+-------+-----------------+
+| city_category | marital_status | year_no | month_no | carts | purchase_amount |
++---------------+----------------+---------+----------+-------+-----------------+
+| A             | Married        | 2011    | 7        | 192   | 85407.93        |
+| A             | Married        | 2011    | 8        | 184   | 111542.29       |
+| A             | Married        | 2011    | 9        | 226   | 114220.38       |
+| A             | Married        | 2011    | 10       | 273   | 123750.11       |
+| A             | Married        | 2011    | 11       | 360   | 148935.70       |
+| A             | Married        | 2011    | 12       | 111   | 35792.53        |
+| A             | Single         | 2011    | 7        | 242   | 118016.67       |
+| A             | Single         | 2011    | 8        | 245   | 168616.67       |
+| A             | Single         | 2011    | 9        | 306   | 251839.32       |
+| A             | Single         | 2011    | 10       | 344   | 191800.57       |
+| A             | Single         | 2011    | 11       | 504   | 250199.15       |
+| A             | Single         | 2011    | 12       | 131   | 64709.57        |
+| B             | Married        | 2011    | 7        | 242   | 112922.31       |
+| B             | Married        | 2011    | 8        | 244   | 118886.84       |
+| B             | Married        | 2011    | 9        | 333   | 156703.49       |
+| B             | Married        | 2011    | 10       | 374   | 230750.58       |
+| B             | Married        | 2011    | 11       | 493   | 228017.12       |
+| B             | Married        | 2011    | 12       | 160   | 83882.32        |
+| B             | Single         | 2011    | 7        | 231   | 105230.05       |
+| B             | Single         | 2011    | 8        | 226   | 85980.88        |
+| B             | Single         | 2011    | 9        | 300   | 174526.57       |
+| B             | Single         | 2011    | 10       | 335   | 218078.41       |
+| B             | Single         | 2011    | 11       | 452   | 200930.45       |
+| B             | Single         | 2011    | 12       | 138   | 69666.66        |
+| C             | Married        | 2011    | 7        | 214   | 99430.32        |
+| C             | Married        | 2011    | 8        | 176   | 76189.04        |
+| C             | Married        | 2011    | 9        | 298   | 133630.30       |
+| C             | Married        | 2011    | 10       | 325   | 134561.41       |
+| C             | Married        | 2011    | 11       | 403   | 154670.11       |
+| C             | Married        | 2011    | 12       | 101   | 206253.93       |
+| C             | Single         | 2011    | 7        | 210   | 79083.73        |
+| C             | Single         | 2011    | 8        | 205   | 84128.18        |
+| C             | Single         | 2011    | 9        | 292   | 121918.32       |
+| C             | Single         | 2011    | 10       | 278   | 140377.71       |
+| C             | Single         | 2011    | 11       | 445   | 179064.85       |
+| C             | Single         | 2011    | 12       | 137   | 57887.78        |
++---------------+----------------+---------+----------+-------+-----------------+
+
+========================================================================
+  Q7: Average purchase amount by stay duration and gender
+========================================================================
+  rows: 10   (2458 ms)
++----------------------------+--------+--------------+---------------------+--------------+
+| stay_in_current_city_years | gender | transactions | avg_per_transaction | avg_per_cart |
++----------------------------+--------+--------------+---------------------+--------------+
+| 0                          | Female | 39646        | 21.44               | 458.46       |
+| 0                          | Male   | 41365        | 21.05               | 452.40       |
+| 1                          | Female | 39075        | 20.72               | 420.95       |
+| 1                          | Male   | 34256        | 19.23               | 406.04       |
+| 2                          | Female | 31933        | 21.44               | 409.16       |
+| 2                          | Male   | 46357        | 27.60               | 621.92       |
+| 3                          | Female | 43489        | 19.15               | 438.58       |
+| 3                          | Male   | 38527        | 15.18               | 355.21       |
+| 4+                         | Female | 37382        | 30.78               | 629.20       |
+| 4+                         | Male   | 45854        | 25.95               | 565.85       |
++----------------------------+--------+--------------+---------------------+--------------+
+
+========================================================================
+  Q8: Top revenue-generating cities by product category
+========================================================================
+  rows: 30   (2443 ms)
++------------------+---------------+-----------+-----------+
+| product_category | city_category | revenue   | city_rank |
++------------------+---------------+-----------+-----------+
+| Bags             | B             | 345864.34 | 1         |
+| Bags             | A             | 330463.44 | 2         |
+| Bags             | C             | 235813.13 | 3         |
+| Garden           | C             | 356946.86 | 1         |
+| Garden           | A             | 335946.81 | 2         |
+| Garden           | B             | 311831.70 | 3         |
+| Home Decor       | A             | 389576.33 | 1         |
+| Home Decor       | B             | 355498.11 | 2         |
+| Home Decor       | C             | 263607.80 | 3         |
+| Jewelry          | C             | 433067.71 | 1         |
+| Jewelry          | A             | 318434.19 | 2         |
+| Jewelry          | B             | 314465.71 | 3         |
+| Kitchen          | A             | 308384.66 | 1         |
+| Kitchen          | B             | 301286.85 | 2         |
+| Kitchen          | C             | 239467.27 | 3         |
+| Other            | A             | 267819.58 | 1         |
+| Other            | B             | 249128.83 | 2         |
+| Other            | C             | 201455.42 | 3         |
+| Party            | A             | 298602.50 | 1         |
+| Party            | B             | 279027.53 | 2         |
+| Party            | C             | 225081.56 | 3         |
+| Seasonal Gifts   | B             | 357759.97 | 1         |
+| Seasonal Gifts   | A             | 289738.73 | 2         |
+| Seasonal Gifts   | C             | 231770.34 | 3         |
+| Stationery       | B             | 333961.72 | 1         |
+| Stationery       | A             | 279013.53 | 2         |
+| Stationery       | C             | 241354.83 | 3         |
+| Toys             | B             | 290244.34 | 1         |
+| Toys             | A             | 289190.21 | 2         |
+| Toys             | C             | 236603.90 | 3         |
++------------------+---------------+-----------+-----------+
+
+========================================================================
+  Q9: Monthly sales growth by product category
+========================================================================
+  rows: 120   (3244 ms)
++------------------+----------+-----------+----------------------+------------+
+| product_category | month_no | sales     | previous_month_sales | growth_pct |
++------------------+----------+-----------+----------------------+------------+
+| Bags             | 1        | 51589.77  | None                 | None       |
+| Bags             | 2        | 43702.79  | 51589.77             | -15.29     |
+| Bags             | 3        | 59425.07  | 43702.79             | 35.98      |
+| Bags             | 4        | 41849.00  | 59425.07             | -29.58     |
+| Bags             | 5        | 74086.58  | 41849.00             | 77.03      |
+| Bags             | 6        | 65943.11  | 74086.58             | -10.99     |
+| Bags             | 7        | 67460.58  | 65943.11             | 2.30       |
+| Bags             | 8        | 61901.75  | 67460.58             | -8.24      |
+| Bags             | 9        | 108260.52 | 61901.75             | 74.89      |
+| Bags             | 10       | 119397.01 | 108260.52            | 10.29      |
+| Bags             | 11       | 122993.74 | 119397.01            | 3.01       |
+| Bags             | 12       | 37835.34  | 122993.74            | -69.24     |
+| Garden           | 1        | 138538.76 | None                 | None       |
+| Garden           | 2        | 46875.06  | 138538.76            | -66.16     |
+| Garden           | 3        | 53679.37  | 46875.06             | 14.52      |
+| Garden           | 4        | 52499.02  | 53679.37             | -2.20      |
+| Garden           | 5        | 73763.70  | 52499.02             | 40.50      |
+| Garden           | 6        | 102843.50 | 73763.70             | 39.42      |
+| Garden           | 7        | 68684.34  | 102843.50            | -33.21     |
+| Garden           | 8        | 60444.35  | 68684.34             | -12.00     |
+| Garden           | 9        | 83543.70  | 60444.35             | 38.22      |
+| Garden           | 10       | 104209.61 | 83543.70             | 24.74      |
+| Garden           | 11       | 125127.64 | 104209.61            | 20.07      |
+| Garden           | 12       | 30230.58  | 125127.64            | -75.84     |
+| Home Decor       | 1        | 57401.38  | None                 | None       |
+| Home Decor       | 2        | 49625.52  | 57401.38             | -13.55     |
+| Home Decor       | 3        | 65553.43  | 49625.52             | 32.10      |
+| Home Decor       | 4        | 48927.84  | 65553.43             | -25.36     |
+| Home Decor       | 5        | 80300.76  | 48927.84             | 64.12      |
+| Home Decor       | 6        | 67445.13  | 80300.76             | -16.01     |
+| Home Decor       | 7        | 63567.14  | 67445.13             | -5.75      |
+| Home Decor       | 8        | 82528.80  | 63567.14             | 29.83      |
+| Home Decor       | 9        | 106032.60 | 82528.80             | 28.48      |
+| Home Decor       | 10       | 131919.89 | 106032.60            | 24.41      |
+| Home Decor       | 11       | 154343.39 | 131919.89            | 17.00      |
+| Home Decor       | 12       | 46019.92  | 154343.39            | -70.18     |
+| Jewelry          | 1        | 50673.58  | None                 | None       |
+| Jewelry          | 2        | 44894.36  | 50673.58             | -11.40     |
+| Jewelry          | 3        | 56357.14  | 44894.36             | 25.53      |
+| Jewelry          | 4        | 34180.37  | 56357.14             | -39.35     |
++------------------+----------+-----------+----------------------+------------+
+  ... 80 more rows
+
+========================================================================
+  Q10: Weekend vs. weekday sales by age group (loaded year 2011)
+========================================================================
+  rows: 7   (3177 ms)
++-----------+---------------+---------------+-------------+-------------------+
+| age_group | weekday_sales | weekend_sales | total_sales | weekend_share_pct |
++-----------+---------------+---------------+-------------+-------------------+
+| 0-17      | 1473234.33    | 100197.68     | 1573432.01  | 6.37              |
+| 18-25     | 931990.10     | 105471.24     | 1037461.34  | 10.17             |
+| 26-35     | 1256340.27    | 108183.80     | 1364524.07  | 7.93              |
+| 36-45     | 1222388.19    | 94273.20      | 1316661.39  | 7.16              |
+| 46-50     | 777094.96     | 113086.10     | 890181.06   | 12.70             |
+| 51-55     | 921397.71     | 112938.80     | 1034336.51  | 10.92             |
+| 55+       | 1020228.99    | 101868.64     | 1122097.63  | 9.08              |
++-----------+---------------+---------------+-------------+-------------------+
+
+========================================================================
+  Q11: Top revenue-generating products on weekdays and weekends, grouped by month
+========================================================================
+  rows: 120   (4645 ms)
++----------+----------+--------------+------------+------------------------------------+----------+
+| month_no | day_type | product_rank | product_id | product_name                       | revenue  |
++----------+----------+--------------+------------+------------------------------------+----------+
+| 1        | Weekday  | 1            | 23166      | MEDIUM CERAMIC TOP STORAGE JAR     | 77183.60 |
+| 1        | Weekday  | 2            | 85123A     | WHITE HANGING HEART T-LIGHT HOLDER | 14175.45 |
+| 1        | Weekday  | 3            | 22423      | REGENCY CAKESTAND 3 TIER           | 9844.65  |
+| 1        | Weekday  | 4            | 21108      | FAIRY CAKE FLANNEL ASSORTED COLOUR | 6817.50  |
+| 1        | Weekday  | 5            | 79321      | CHILLI LIGHTS                      | 5386.47  |
+| 1        | Weekend  | 1            | 22423      | REGENCY CAKESTAND 3 TIER           | 920.85   |
+| 1        | Weekend  | 2            | 72741      | GRAND CHOCOLATECANDLE              | 823.05   |
+| 1        | Weekend  | 3            | 85123A     | WHITE HANGING HEART T-LIGHT HOLDER | 804.30   |
+| 1        | Weekend  | 4            | 22570      | FELTCRAFT CUSHION RABBIT           | 755.88   |
+| 1        | Weekend  | 5            | 22569      | FELTCRAFT CUSHION BUTTERFLY        | 555.66   |
+| 2        | Weekday  | 1            | 22423      | REGENCY CAKESTAND 3 TIER           | 8667.60  |
+| 2        | Weekday  | 2            | 21623      | VINTAGE UNION JACK MEMOBOARD       | 6760.64  |
+| 2        | Weekday  | 3            | 85099B     | JUMBO BAG RED RETROSPOT            | 4918.05  |
+| 2        | Weekday  | 4            | 85123A     | WHITE HANGING HEART T-LIGHT HOLDER | 4642.25  |
+| 2        | Weekday  | 5            | 22693      | GROW A FLYTRAP OR SUNFLOWER IN TIN | 3799.11  |
+| 2        | Weekend  | 1            | 22423      | REGENCY CAKESTAND 3 TIER           | 892.05   |
+| 2        | Weekend  | 2            | 21621      | VINTAGE UNION JACK BUNTING         | 467.50   |
+| 2        | Weekend  | 3            | 85099B     | JUMBO BAG RED RETROSPOT            | 273.00   |
+| 2        | Weekend  | 4            | 47566      | PARTY BUNTING                      | 272.25   |
+| 2        | Weekend  | 5            | 21843      | RED RETROSPOT CAKE STAND           | 271.65   |
+| 3        | Weekday  | 1            | 22423      | REGENCY CAKESTAND 3 TIER           | 13363.70 |
+| 3        | Weekday  | 2            | 85099B     | JUMBO BAG RED RETROSPOT            | 8311.63  |
+| 3        | Weekday  | 3            | 47566      | PARTY BUNTING                      | 5261.80  |
+| 3        | Weekday  | 4            | POST       | POSTAGE                            | 5046.00  |
+| 3        | Weekday  | 5            | M          | Manual                             | 4885.88  |
+| 3        | Weekend  | 1            | 22423      | REGENCY CAKESTAND 3 TIER           | 1433.70  |
+| 3        | Weekend  | 2            | 47566      | PARTY BUNTING                      | 867.35   |
+| 3        | Weekend  | 3            | 85123A     | WHITE HANGING HEART T-LIGHT HOLDER | 628.30   |
+| 3        | Weekend  | 4            | 21967      | PACK OF 12 SKULL TISSUES           | 546.96   |
+| 3        | Weekend  | 5            | 47570B     | TEA TIME TABLE CLOTH               | 456.45   |
+| 4        | Weekday  | 1            | 22423      | REGENCY CAKESTAND 3 TIER           | 12130.50 |
+| 4        | Weekday  | 2            | M          | Manual                             | 10108.50 |
+| 4        | Weekday  | 3            | 85123A     | WHITE HANGING HEART T-LIGHT HOLDER | 9109.70  |
+| 4        | Weekday  | 4            | 47566      | PARTY BUNTING                      | 6961.65  |
+| 4        | Weekday  | 5            | 21108      | FAIRY CAKE FLANNEL ASSORTED COLOUR | 6608.25  |
+| 4        | Weekend  | 1            | 22423      | REGENCY CAKESTAND 3 TIER           | 591.00   |
+| 4        | Weekend  | 2            | 85099B     | JUMBO BAG RED RETROSPOT            | 489.82   |
+| 4        | Weekend  | 3            | 85123A     | WHITE HANGING HEART T-LIGHT HOLDER | 471.95   |
+| 4        | Weekend  | 4            | 47566      | PARTY BUNTING                      | 316.80   |
+| 4        | Weekend  | 5            | 21035      | SET/2 RED RETROSPOT TEA TOWELS     | 307.50   |
++----------+----------+--------------+------------+------------------------------------+----------+
+  ... 80 more rows
+
+========================================================================
+  Q12: Quarterly store revenue growth (loaded year 2011)
+========================================================================
+  rows: 20   (2192 ms)
++---------------------+------------+------------+------------------+------------+
+| store_name          | quarter_no | revenue    | previous_quarter | growth_pct |
++---------------------+------------+------------+------------------+------------+
+| Birmingham Bullring | 1          | 61171.07   | None             | None       |
+| Birmingham Bullring | 2          | 102811.11  | 61171.07         | 68.07      |
+| Birmingham Bullring | 3          | 140330.31  | 102811.11        | 36.49      |
+| Birmingham Bullring | 4          | 304777.35  | 140330.31        | 117.19     |
+| Edinburgh Princes   | 1          | 152386.83  | None             | None       |
+| Edinburgh Princes   | 2          | 179416.10  | 152386.83        | 17.74      |
+| Edinburgh Princes   | 3          | 249332.77  | 179416.10        | 38.97      |
+| Edinburgh Princes   | 4          | 235253.60  | 249332.77        | -5.65      |
+| London Bridge       | 1          | 94303.53   | None             | None       |
+| London Bridge       | 2          | 89426.57   | 94303.53         | -5.17      |
+| London Bridge       | 3          | 106911.51  | 89426.57         | 19.55      |
+| London Bridge       | 4          | 150090.93  | 106911.51        | 40.39      |
+| Manchester Arndale  | 1          | 145855.34  | None             | None       |
+| Manchester Arndale  | 2          | 176425.84  | 145855.34        | 20.96      |
+| Manchester Arndale  | 3          | 212375.37  | 176425.84        | 20.38      |
+| Manchester Arndale  | 4          | 260907.98  | 212375.37        | 22.85      |
+| Online              | 1          | 1158366.38 | None             | None       |
+| Online              | 2          | 1260928.99 | 1158366.38       | 8.85       |
+| Online              | 3          | 1489323.33 | 1260928.99       | 18.11      |
+| Online              | 4          | 1768299.10 | 1489323.33       | 18.73      |
++---------------------+------------+------------+------------------+------------+
+
+========================================================================
+  Q13: Detailed supplier sales contribution by store and product name
+========================================================================
+  rows: 15002   (14871 ms)
++---------------------+-------------+--------------------+------------------------------------+---------+--------------+--------------------------+
+| store_name          | supplier_id | supplier_name      | product_name                       | revenue | pct_of_store | pct_of_supplier_in_store |
++---------------------+-------------+--------------------+------------------------------------+---------+--------------+--------------------------+
+| Birmingham Bullring | SUP01       | Northwind Supplies | WHITE HANGING HEART T-LIGHT HOLDER | 3516.70 | 0.5564       | 4.1630                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | ALARM CLOCK BAKELIKE PINK          | 2846.76 | 0.4504       | 3.3699                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | SET OF 3 CAKE TINS PANTRY DESIGN   | 2360.36 | 0.3734       | 2.7942                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | NATURAL SLATE HEART CHALKBOARD     | 2283.10 | 0.3612       | 2.7027                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | JUMBO BAG APPLES                   | 1765.36 | 0.2793       | 2.0898                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | FELTCRAFT 6 FLOWER FRIENDS         | 1469.60 | 0.2325       | 1.7397                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | SET 2 PANTRY DESIGN TEA TOWELS     | 1366.05 | 0.2161       | 1.6171                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | SET OF 6 SPICE TINS PANTRY DESIGN  | 1330.95 | 0.2106       | 1.5756                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | SET OF 4 PANTRY JELLY MOULDS       | 1076.58 | 0.1703       | 1.2744                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | BOX OF VINTAGE ALPHABET BLOCKS     | 1073.95 | 0.1699       | 1.2713                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | SET/3 RED GINGHAM ROSE STORAGE BOX | 1055.07 | 0.1669       | 1.2490                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | JUMBO BAG STRAWBERRY               | 1007.31 | 0.1594       | 1.1924                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | RED RETROSPOT CAKE STAND           | 994.35  | 0.1573       | 1.1771                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | GIRAFFE WOODEN RULER               | 901.95  | 0.1427       | 1.0677                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | PARISIENNE JEWELLERY DRAWER        | 885.72  | 0.1401       | 1.0485                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | CLASSIC BICYCLE CLIPS              | 877.35  | 0.1388       | 1.0386                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | SET OF 6 RIBBONS VINTAGE CHRISTMAS | 872.88  | 0.1381       | 1.0333                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | HERB MARKER BASIL                  | 857.95  | 0.1357       | 1.0156                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | VINTAGE CHRISTMAS BUNTING          | 846.45  | 0.1339       | 1.0020                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | BISCUIT TIN VINTAGE CHRISTMAS      | 844.23  | 0.1336       | 0.9994                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | RED HANGING HEART T-LIGHT HOLDER   | 828.25  | 0.1310       | 0.9805                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | WALL ART VINTAGE HEART             | 802.98  | 0.1270       | 0.9506                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | MINI PAINT SET VINTAGE             | 761.40  | 0.1205       | 0.9013                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | JUMBO BAG 50'S CHRISTMAS           | 746.84  | 0.1182       | 0.8841                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | PINK HAPPY BIRTHDAY BUNTING        | 708.50  | 0.1121       | 0.8387                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | ENAMEL FLOWER JUG CREAM            | 672.15  | 0.1063       | 0.7957                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | ALPHABET STENCIL CRAFT             | 670.56  | 0.1061       | 0.7938                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | ANTIQUE SILVER TEA GLASS ETCHED    | 638.82  | 0.1011       | 0.7562                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | ASSORTED FLOWER COLOUR "LEIS"      | 636.00  | 0.1006       | 0.7529                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | RED  HARMONICA IN BOX              | 633.22  | 0.1002       | 0.7496                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | WORLD WAR 2 GLIDERS ASSTD DESIGNS  | 620.16  | 0.0981       | 0.7341                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | RETROSPOT HEART HOT WATER BOTTLE   | 601.95  | 0.0952       | 0.7126                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | PACK OF 60 PINK PAISLEY CAKE CASES | 598.65  | 0.0947       | 0.7087                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | VINTAGE CREAM DOG FOOD CONTAINER   | 596.70  | 0.0944       | 0.7064                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | SHELF WITH 4 HOOKS HOME SWEET HOME | 594.79  | 0.0941       | 0.7041                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | RED RETROSPOT CHARLOTTE BAG        | 576.75  | 0.0913       | 0.6827                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | SET OF 12 FORK CANDLES             | 567.67  | 0.0898       | 0.6720                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | GYMKHANNA TREASURE BOOK BOX        | 560.25  | 0.0886       | 0.6632                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | LARGE CERAMIC TOP STORAGE JAR      | 554.25  | 0.0877       | 0.6561                   |
+| Birmingham Bullring | SUP01       | Northwind Supplies | HEART FILIGREE DOVE LARGE          | 545.85  | 0.0864       | 0.6462                   |
++---------------------+-------------+--------------------+------------------------------------+---------+--------------+--------------------------+
+  ... 14962 more rows
+
+========================================================================
+  Q14: Seasonal analysis of product sales
+========================================================================
+  rows: 3665   (9770 ms)
++------------+------------------------------------+--------------+--------------+------------+--------------+-------------+
+| product_id | product_name                       | spring_sales | summer_sales | fall_sales | winter_sales | total_sales |
++------------+------------------------------------+--------------+--------------+------------+--------------+-------------+
+| 23843      | PAPER CRAFT , LITTLE BIRDIE        | 0.00         | 0.00         | 0.00       | 168469.60    | 168469.60   |
+| 22423      | REGENCY CAKESTAND 3 TIER           | 39022.50     | 29388.55     | 31555.02   | 42626.88     | 142592.95   |
+| 85123A     | WHITE HANGING HEART T-LIGHT HOLDER | 25544.57     | 18203.97     | 25209.37   | 31645.59     | 100603.50   |
+| 85099B     | JUMBO BAG RED RETROSPOT            | 19223.86     | 22154.46     | 28469.06   | 15373.40     | 85220.78    |
+| 23166      | MEDIUM CERAMIC TOP STORAGE JAR     | 869.04       | 1771.54      | 1389.04    | 77387.11     | 81416.73    |
+| POST       | POSTAGE                            | 22093.70     | 16007.31     | 24237.95   | 15465.00     | 77803.96    |
+| 47566      | PARTY BUNTING                      | 26845.55     | 24888.30     | 10554.98   | 6555.50      | 68844.33    |
+| 84879      | ASSORTED COLOUR BIRD ORNAMENT      | 12861.94     | 15182.56     | 17504.61   | 11031.23     | 56580.34    |
+| M          | Manual                             | 19324.32     | 5308.42      | 27961.19   | 1186.00      | 53779.93    |
+| 23084      | RABBIT NIGHT LIGHT                 | 2161.70      | 6835.52      | 35459.22   | 6889.76      | 51346.20    |
+| 22502      | PICNIC BASKET WICKER 60 PIECES     | 4686.85      | 40162.30     | 37.70      | 2479.35      | 47366.20    |
+| 79321      | CHILLI LIGHTS                      | 4419.45      | 7731.75      | 17029.53   | 17105.78     | 46286.51    |
+| 22086      | PAPER CHAIN KIT 50'S CHRISTMAS     | 286.60       | 3161.45      | 30736.26   | 8476.52      | 42660.83    |
+| 21137      | BLACK RECORD COVER FRAME           | 3519.99      | 9107.58      | 12043.65   | 14393.33     | 39064.55    |
+| 23203      | JUMBO BAG DOILEY PATTERNS          | 4573.36      | 15717.46     | 16149.36   | 1244.20      | 37684.38    |
+| 22386      | JUMBO BAG PINK POLKADOT            | 8274.77      | 10410.54     | 13334.41   | 5269.87      | 37289.59    |
+| 22197      | SMALL POPCORN HOLDER               | 7938.73      | 6866.54      | 13619.12   | 8802.04      | 37226.43    |
+| 23298      | BUNTING , SPOTTY                   | 7792.55      | 17678.45     | 10089.15   | 613.80       | 36173.95    |
+| 23284      | DOORMAT KEEP CALM AND COME IN      | 5901.85      | 8366.35      | 20323.57   | 1322.08      | 35913.85    |
+| 82484      | WOOD BLACK BOARD ANT WHITE FINISH  | 6623.44      | 7818.30      | 7151.81    | 12884.46     | 34478.01    |
+| 22720      | SET OF 3 CAKE TINS PANTRY DESIGN   | 3857.25      | 8786.66      | 11057.69   | 9646.20      | 33347.80    |
+| 22960      | JAM MAKING SET WITH JARS           | 7708.58      | 7269.75      | 9583.19    | 8101.45      | 32662.97    |
+| 85099F     | JUMBO BAG STRAWBERRY               | 7818.55      | 9740.68      | 7642.39    | 5442.58      | 30644.20    |
+| 22178      | VICTORIAN GLASS HANGING T-LIGHT    | 7604.33      | 5882.01      | 9274.92    | 6015.25      | 28776.51    |
+| 22470      | HEART OF WICKER LARGE              | 3699.50      | 3997.07      | 9956.03    | 10868.35     | 28520.95    |
+| 20725      | LUNCH BAG RED RETROSPOT            | 7119.85      | 8113.75      | 7415.10    | 5689.75      | 28338.45    |
+| 22469      | HEART OF WICKER SMALL              | 4847.34      | 4537.19      | 9177.47    | 9666.64      | 28228.64    |
+| 23245      | SET OF 3 REGENCY CAKE TINS         | 0.00         | 14566.90     | 11085.79   | 972.99       | 26625.68    |
+| 23199      | JUMBO BAG APPLES                   | 6579.80      | 11406.62     | 8059.62    | 405.22       | 26451.26    |
+| 21175      | GIN AND TONIC DIET METAL SIGN      | 7350.92      | 3989.40      | 8211.09    | 6556.03      | 26107.44    |
+| 22727      | ALARM CLOCK BAKELIKE RED           | 4980.00      | 4731.90      | 9145.87    | 7067.43      | 25925.20    |
+| 22910      | PAPER CHAIN KIT VINTAGE CHRISTMAS  | 221.70       | 2424.75      | 17677.15   | 5345.67      | 25669.27    |
+| 20685      | DOORMAT RED RETROSPOT              | 5825.80      | 7952.20      | 5295.40    | 6324.45      | 25397.85    |
+| 22699      | ROSES REGENCY TEACUP AND SAUCER    | 5708.85      | 8130.85      | 6272.67    | 4753.23      | 24865.60    |
+| 22629      | SPACEBOY LUNCH BOX                 | 5898.90      | 6008.40      | 5990.34    | 6796.95      | 24694.59    |
+| 23355      | HOT WATER BOTTLE KEEP CALM         | 0.00         | 561.15       | 21682.95   | 2182.20      | 24426.30    |
+| 22457      | NATURAL SLATE HEART CHALKBOARD     | 5839.15      | 4813.20      | 6319.92    | 7273.25      | 24245.52    |
+| 23201      | JUMBO BAG ALPHABET                 | 5102.04      | 9071.34      | 8895.78    | 1105.84      | 24175.00    |
+| 21181      | PLEASE ONE PERSON METAL SIGN       | 6357.84      | 460.98       | 11000.38   | 6111.72      | 23930.92    |
+| 21915      | RED  HARMONICA IN BOX              | 4086.77      | 4080.60      | 10513.85   | 5112.71      | 23793.93    |
++------------+------------------------------------+--------------+--------------+------------+--------------+-------------+
+  ... 3625 more rows
+
+========================================================================
+  Q15: Store-wise and supplier-wise monthly revenue volatility
+========================================================================
+  rows: 325   (11852 ms)
++---------------------+--------------------+---------+----------+-----------+----------------+----------------+
+| store_name          | supplier_name      | year_no | month_no | revenue   | previous_month | volatility_pct |
++---------------------+--------------------+---------+----------+-----------+----------------+----------------+
+| Birmingham Bullring | Atlantic Gifts Ltd | 2010    | 12       | 4292.95   | None           | None           |
+| Birmingham Bullring | Atlantic Gifts Ltd | 2011    | 1        | 2868.56   | 4292.95        | -33.18         |
+| Birmingham Bullring | Atlantic Gifts Ltd | 2011    | 2        | 3682.97   | 2868.56        | 28.39          |
+| Birmingham Bullring | Atlantic Gifts Ltd | 2011    | 3        | 6733.67   | 3682.97        | 82.83          |
+| Birmingham Bullring | Atlantic Gifts Ltd | 2011    | 4        | 4925.69   | 6733.67        | -26.85         |
+| Birmingham Bullring | Atlantic Gifts Ltd | 2011    | 5        | 8994.77   | 4925.69        | 82.61          |
+| Birmingham Bullring | Atlantic Gifts Ltd | 2011    | 6        | 6106.35   | 8994.77        | -32.11         |
+| Birmingham Bullring | Atlantic Gifts Ltd | 2011    | 7        | 5452.53   | 6106.35        | -10.71         |
+| Birmingham Bullring | Atlantic Gifts Ltd | 2011    | 8        | 15502.88  | 5452.53        | 184.32         |
+| Birmingham Bullring | Atlantic Gifts Ltd | 2011    | 9        | 8113.20   | 15502.88       | -47.67         |
+| Birmingham Bullring | Atlantic Gifts Ltd | 2011    | 10       | 13987.61  | 8113.20        | 72.41          |
+| Birmingham Bullring | Atlantic Gifts Ltd | 2011    | 11       | 14126.64  | 13987.61       | 0.99           |
+| Birmingham Bullring | Atlantic Gifts Ltd | 2011    | 12       | 8521.59   | 14126.64       | -39.68         |
+| Birmingham Bullring | Celtic Craft Co    | 2010    | 12       | 4628.19   | None           | None           |
+| Birmingham Bullring | Celtic Craft Co    | 2011    | 1        | 3709.30   | 4628.19        | -19.85         |
+| Birmingham Bullring | Celtic Craft Co    | 2011    | 2        | 4754.45   | 3709.30        | 28.18          |
+| Birmingham Bullring | Celtic Craft Co    | 2011    | 3        | 6468.63   | 4754.45        | 36.05          |
+| Birmingham Bullring | Celtic Craft Co    | 2011    | 4        | 6838.07   | 6468.63        | 5.71           |
+| Birmingham Bullring | Celtic Craft Co    | 2011    | 5        | 10048.68  | 6838.07        | 46.95          |
+| Birmingham Bullring | Celtic Craft Co    | 2011    | 6        | 8161.87   | 10048.68       | -18.78         |
+| Birmingham Bullring | Celtic Craft Co    | 2011    | 7        | 9935.88   | 8161.87        | 21.74          |
+| Birmingham Bullring | Celtic Craft Co    | 2011    | 8        | 14031.10  | 9935.88        | 41.22          |
+| Birmingham Bullring | Celtic Craft Co    | 2011    | 9        | 6685.33   | 14031.10       | -52.35         |
+| Birmingham Bullring | Celtic Craft Co    | 2011    | 10       | 10961.87  | 6685.33        | 63.97          |
+| Birmingham Bullring | Celtic Craft Co    | 2011    | 11       | 10491.10  | 10961.87       | -4.29          |
+| Birmingham Bullring | Celtic Craft Co    | 2011    | 12       | 5471.66   | 10491.10       | -47.84         |
+| Birmingham Bullring | EuroPack Partners  | 2010    | 12       | 4221.32   | None           | None           |
+| Birmingham Bullring | EuroPack Partners  | 2011    | 1        | 2451.43   | 4221.32        | -41.93         |
+| Birmingham Bullring | EuroPack Partners  | 2011    | 2        | 3521.05   | 2451.43        | 43.63          |
+| Birmingham Bullring | EuroPack Partners  | 2011    | 3        | 5337.47   | 3521.05        | 51.59          |
+| Birmingham Bullring | EuroPack Partners  | 2011    | 4        | 4357.06   | 5337.47        | -18.37         |
+| Birmingham Bullring | EuroPack Partners  | 2011    | 5        | 8682.61   | 4357.06        | 99.28          |
+| Birmingham Bullring | EuroPack Partners  | 2011    | 6        | 6810.70   | 8682.61        | -21.56         |
+| Birmingham Bullring | EuroPack Partners  | 2011    | 7        | 7693.98   | 6810.70        | 12.97          |
+| Birmingham Bullring | EuroPack Partners  | 2011    | 8        | 12394.02  | 7693.98        | 61.09          |
+| Birmingham Bullring | EuroPack Partners  | 2011    | 9        | 6332.65   | 12394.02       | -48.91         |
+| Birmingham Bullring | EuroPack Partners  | 2011    | 10       | 6108.39   | 6332.65        | -3.54          |
+| Birmingham Bullring | EuroPack Partners  | 2011    | 11       | 11700.62  | 6108.39        | 91.55          |
+| Birmingham Bullring | EuroPack Partners  | 2011    | 12       | 172636.65 | 11700.62       | 1375.45        |
+| Birmingham Bullring | Midlands Wholesale | 2010    | 12       | 6039.12   | None           | None           |
++---------------------+--------------------+---------+----------+-----------+----------------+----------------+
+  ... 285 more rows
+
+========================================================================
+  Q16: Top 5 products purchased together
+========================================================================
+  rows: 5   (49286 ms)
++--------------+---------------------------------+--------------+---------------------------------+----------------+
+| product_a_id | product_a                       | product_b_id | product_b                       | carts_together |
++--------------+---------------------------------+--------------+---------------------------------+----------------+
+| 22386        | JUMBO BAG PINK POLKADOT         | 85099B       | JUMBO BAG RED RETROSPOT         | 546            |
+| 22699        | ROSES REGENCY TEACUP AND SAUCER | 22697        | GREEN REGENCY TEACUP AND SAUCER | 541            |
+| 22726        | ALARM CLOCK BAKELIKE GREEN      | 22727        | ALARM CLOCK BAKELIKE RED        | 530            |
+| 20725        | LUNCH BAG RED RETROSPOT         | 22384        | LUNCH BAG PINK POLKADOT         | 523            |
+| 20725        | LUNCH BAG RED RETROSPOT         | 22383        | LUNCH BAG SUKI  DESIGN          | 519            |
++--------------+---------------------------------+--------------+---------------------------------+----------------+
+
+========================================================================
+  Q17: Yearly revenue by store, supplier, and product with ROLLUP
+========================================================================
+  rows: 20786   (14845 ms)
++---------+---------------------+--------------------+-------------------------------------+---------+
+| year_no | store_name          | supplier_name      | product_name                        | revenue |
++---------+---------------------+--------------------+-------------------------------------+---------+
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | 12 PENCILS SMALL TUBE RED RETROSPOT | 15.60   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | 12 PENCILS TALL TUBE WOODLAND       | 10.20   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | 3 DRAWER ANTIQUE WHITE WOOD CABINET | 7.95    |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | 3 STRIPEY MICE FELTCRAFT            | 19.50   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | 3 TIER CAKE TIN GREEN AND CREAM     | 29.90   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | 36 PENCILS TUBE POSY                | 3.75    |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | 36 PENCILS TUBE WOODLAND            | 21.25   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | 3D TRADITIONAL CHRISTMAS STICKERS   | 3.75    |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | 3D VINTAGE CHRISTMAS STICKERS       | 5.00    |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | 4 PEAR BOTANICAL DINNER CANDLES     | 3.75    |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | 4 PINK FLOCK CHRISTMAS BALLS        | 2.50    |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | 5 HOOK HANGER RED MAGIC TOADSTOOL   | 39.60   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | 60 CAKE CASES VINTAGE CHRISTMAS     | 13.20   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | 72 SWEETHEART FAIRY CAKE CASES      | 13.75   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | AGED GLASS SILVER T-LIGHT HOLDER    | 10.40   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | AIRLINE BAG VINTAGE TOKYO 78        | 8.50    |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | ALARM CLOCK BAKELIKE RED            | 78.75   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | ANTIQUE GLASS PEDESTAL BOWL         | 15.00   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | APPLE BATH SPONGE                   | 27.50   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | ASSORTED BOTTLE TOP  MAGNETS        | 10.08   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | ASSORTED COLOUR LIZARD SUCTION HOOK | 30.24   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | ASSORTED COLOUR MINI CASES          | 119.25  |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | ASSORTED TUTTI FRUTTI BRACELET      | 19.54   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | BABUSHKA LIGHTS STRING OF 10        | 40.50   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | BAKING SET SPACEBOY DESIGN          | 29.70   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | BATH BUILDING BLOCK WORD            | 57.45   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | BEADED CRYSTAL HEART PINK SMALL     | 15.00   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | BIRD HOUSE HOT WATER BOTTLE         | 7.65    |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | BLACK BAROQUE WALL CLOCK            | 12.75   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | BLUE COAT RACK PARIS FASHION        | 14.85   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | BLUE HARMONICA IN BOX               | 25.00   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | BLUE NEW BAROQUE CANDLESTICK CANDLE | 41.30   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | BOX OF 24 COCKTAIL PARASOLS         | 34.02   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | CARD SUKI BIRTHDAY                  | 5.04    |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | CERAMIC CAKE DESIGN SPOTTED MUG     | 14.90   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | CHARLOTTE BAG SUKI DESIGN           | 106.00  |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | CHILDRENS DOLLY GIRL MUG            | 42.90   |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | CHILDS GARDEN TROWEL PINK           | 0.85    |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | CHILLI LIGHTS                       | 310.95  |
+| 2010    | Birmingham Bullring | Atlantic Gifts Ltd | CHOCOLATE 3 WICK MORRIS BOX CANDLE  | 8.50    |
++---------+---------------------+--------------------+-------------------------------------+---------+
+  ... 20746 more rows
+
+========================================================================
+  Q18: Revenue and volume by product for the two halves of the year
+========================================================================
+  rows: 3596   (9958 ms)
++------------+------------------------------------+-------------+------------+-------------+------------+---------------+--------------+
+| product_id | product_name                       | h1_quantity | h1_revenue | h2_quantity | h2_revenue | year_quantity | year_revenue |
++------------+------------------------------------+-------------+------------+-------------+------------+---------------+--------------+
+| 23843      | PAPER CRAFT , LITTLE BIRDIE        | 0           | 0.00       | 80995       | 168469.60  | 80995         | 168469.60    |
+| 22423      | REGENCY CAKESTAND 3 TIER           | 5887        | 67576.75   | 4945        | 57259.50   | 10832         | 124836.25    |
+| 85123A     | WHITE HANGING HEART T-LIGHT HOLDER | 18397       | 49838.87   | 14774       | 41162.58   | 33171         | 91001.45     |
+| 85099B     | JUMBO BAG RED RETROSPOT            | 19730       | 35586.08   | 24395       | 46015.50   | 44125         | 81601.58     |
+| 23166      | MEDIUM CERAMIC TOP STORAGE JAR     | 75398       | 78511.15   | 2518        | 2905.58    | 77916         | 81416.73     |
+| POST       | POSTAGE                            | 1258        | 35878.72   | 1642        | 37495.24   | 2900          | 73373.96     |
+| 47566      | PARTY BUNTING                      | 9049        | 40413.35   | 6052        | 27637.48   | 15101         | 68050.83     |
+| M          | Manual                             | 378         | 20615.16   | 6600        | 32936.60   | 6978          | 53551.76     |
+| 84879      | ASSORTED COLOUR BIRD ORNAMENT      | 12756       | 20751.24   | 20339       | 32162.99   | 33095         | 52914.23     |
+| 23084      | RABBIT NIGHT LIGHT                 | 2718        | 5166.82    | 24484       | 46179.38   | 27202         | 51346.20     |
+| 22502      | PICNIC BASKET WICKER 60 PIECES     | 1331        | 46484.00   | 34          | 198.35     | 1365          | 46682.35     |
+| 79321      | CHILLI LIGHTS                      | 3214        | 15158.42   | 4966        | 24928.75   | 8180          | 40087.17     |
+| 22086      | PAPER CHAIN KIT 50'S CHRISTMAS     | 447         | 1158.65    | 13473       | 36888.03   | 13920         | 38046.68     |
+| 23203      | JUMBO BAG DOILEY PATTERNS          | 4360        | 8401.50    | 15156       | 29282.88   | 19516         | 37684.38     |
+| 22386      | JUMBO BAG PINK POLKADOT            | 8653        | 15766.55   | 11063       | 20707.49   | 19716         | 36474.04     |
+| 23298      | BUNTING , SPOTTY                   | 2761        | 12894.15   | 5024        | 23279.80   | 7785          | 36173.95     |
+| 23284      | DOORMAT KEEP CALM AND COME IN      | 1715        | 10540.85   | 3627        | 25373.00   | 5342          | 35913.85     |
+| 22197      | SMALL POPCORN HOLDER               | 16764       | 12655.60   | 30309       | 22925.01   | 47073         | 35580.61     |
+| 21137      | BLACK RECORD COVER FRAME           | 3609        | 12375.99   | 5959        | 20439.74   | 9568          | 32815.73     |
+| 22720      | SET OF 3 CAKE TINS PANTRY DESIGN   | 3357        | 15502.75   | 3451        | 16833.45   | 6808          | 32336.20     |
+| 22960      | JAM MAKING SET WITH JARS           | 3707        | 14730.83   | 3931        | 15883.89   | 7638          | 30614.72     |
+| 85099F     | JUMBO BAG STRAWBERRY               | 8745        | 15636.49   | 7632        | 14229.21   | 16377         | 29865.70     |
+| 82484      | WOOD BLACK BOARD ANT WHITE FINISH  | 2317        | 13845.82   | 2269        | 13946.96   | 4586          | 27792.78     |
+| 22178      | VICTORIAN GLASS HANGING T-LIGHT    | 10885       | 12565.43   | 10351       | 14806.03   | 21236         | 27371.46     |
+| 20725      | LUNCH BAG RED RETROSPOT            | 8608        | 13503.20   | 8641        | 13778.05   | 17249         | 27281.25     |
+| 23245      | SET OF 3 REGENCY CAKE TINS         | 1430        | 6246.50    | 4426        | 20379.18   | 5856          | 26625.68     |
+| 23199      | JUMBO BAG APPLES                   | 5157        | 9768.66    | 8730        | 16682.60   | 13887         | 26451.26     |
+| 22469      | HEART OF WICKER SMALL              | 8048        | 13589.52   | 7153        | 12025.46   | 15201         | 25614.98     |
+| 21175      | GIN AND TONIC DIET METAL SIGN      | 6726        | 13601.70   | 4948        | 11835.84   | 11674         | 25437.54     |
+| 22470      | HEART OF WICKER LARGE              | 4300        | 12756.64   | 4236        | 12633.78   | 8536          | 25390.42     |
+| 23355      | HOT WATER BOTTLE KEEP CALM         | 0           | 0.00       | 5338        | 24426.30   | 5338          | 24426.30     |
+| 22727      | ALARM CLOCK BAKELIKE RED           | 2348        | 8554.44    | 4436        | 15732.01   | 6784          | 24286.45     |
+| 23201      | JUMBO BAG ALPHABET                 | 3919        | 7520.82    | 8621        | 16654.18   | 12540         | 24175.00     |
+| 22699      | ROSES REGENCY TEACUP AND SAUCER    | 4548        | 12382.60   | 4186        | 11395.30   | 8734          | 23777.90     |
+| 22629      | SPACEBOY LUNCH BOX                 | 7031        | 12371.25   | 6036        | 10787.94   | 13067         | 23159.19     |
+| 23173      | REGENCY TEAPOT ROSES               | 1204        | 10292.00   | 1462        | 12781.32   | 2666          | 23073.32     |
+| 22138      | BAKING SET 9 PIECE RETROSPOT       | 1603        | 7483.35    | 3179        | 15449.95   | 4782          | 22933.30     |
+| 20685      | DOORMAT RED RETROSPOT              | 2021        | 12661.55   | 1523        | 10210.15   | 3544          | 22871.70     |
+| 22457      | NATURAL SLATE HEART CHALKBOARD     | 3766        | 10687.30   | 4232        | 12155.52   | 7998          | 22842.82     |
+| 22910      | PAPER CHAIN KIT VINTAGE CHRISTMAS  | 116         | 310.20     | 8123        | 22112.77   | 8239          | 22422.97     |
++------------+------------------------------------+-------------+------------+-------------+------------+---------------+--------------+
+  ... 3556 more rows
+
+========================================================================
+  Q19: High revenue spikes
+========================================================================
+  rows: 22885   (7039 ms)
++------------+-------------------------------------+------------+-------------+-------------------+---------------+
+| product_id | product_name                        | full_date  | day_revenue | avg_daily_revenue | times_average |
++------------+-------------------------------------+------------+-------------+-------------------+---------------+
+| 23166      | MEDIUM CERAMIC TOP STORAGE JAR      | 2011-01-18 | 77183.60    | 707.97            | 109.02        |
+| 22502      | PICNIC BASKET WICKER 60 PIECES      | 2011-06-10 | 39916.50    | 422.91            | 94.38         |
+| 22508      | DOORSTOP RETROSPOT HEART            | 2011-09-20 | 3035.52     | 37.11             | 81.79         |
+| 22413      | METAL SIGN TAKE IT OR LEAVE IT      | 2011-12-07 | 3861.00     | 49.29             | 78.33         |
+| 20971      | PINK BLUE FELT CRAFT TRINKET BOX    | 2011-10-07 | 3065.16     | 51.92             | 59.04         |
+| 22920      | HERB MARKER BASIL                   | 2011-06-12 | 833.25      | 15.04             | 55.40         |
+| 22273      | FELTCRAFT DOLL MOLLY                | 2011-10-07 | 3509.70     | 66.46             | 52.81         |
+| 22349      | DOG BOWL CHASING BALL DESIGN        | 2011-05-24 | 3160.08     | 60.79             | 51.98         |
+| 22350      | ILLUSTRATED CAT BOWL                | 2011-05-24 | 2419.32     | 47.19             | 51.27         |
+| 22328      | ROUND SNACK BOXES SET OF 4 FRUITS   | 2010-12-09 | 3818.00     | 74.60             | 51.18         |
+| 22191      | IVORY DINER WALL CLOCK              | 2011-08-04 | 2696.20     | 53.15             | 50.73         |
+| 22637      | PIGGY BANK RETROSPOT                | 2011-09-20 | 1880.40     | 38.47             | 48.88         |
+| 48111      | DOORMAT 3 SMILEY CATS               | 2011-09-15 | 2381.60     | 49.02             | 48.59         |
+| 22189      | CREAM HEART CARD HOLDER             | 2010-12-07 | 4751.76     | 97.91             | 48.53         |
+| 23243      | SET OF TEA COFFEE SUGAR TINS PANTRY | 2011-09-20 | 7502.92     | 156.98            | 47.80         |
+| 22188      | BLACK HEART CARD HOLDER             | 2010-12-07 | 4656.96     | 99.69             | 46.71         |
+| 21967      | PACK OF 12 SKULL TISSUES            | 2011-03-20 | 546.96      | 11.95             | 45.75         |
+| 22595      | GINGHAM HEART DECORATION            | 2011-10-20 | 1378.44     | 30.69             | 44.91         |
+| 23286      | BLUE VINTAGE SPOT BEAKER            | 2011-09-20 | 2028.24     | 46.68             | 43.45         |
+| 23288      | GREEN VINTAGE SPOT BEAKER           | 2011-09-20 | 2106.32     | 48.99             | 43.00         |
+| 21874      | GIN AND TONIC MUG                   | 2011-09-20 | 1150.62     | 27.39             | 42.02         |
+| 22978      | PANTRY ROLLING PIN                  | 2011-09-20 | 2981.94     | 71.75             | 41.56         |
+| 21770      | OPEN CLOSED METAL SIGN              | 2011-05-24 | 1794.90     | 43.52             | 41.24         |
+| 21623      | VINTAGE UNION JACK MEMOBOARD        | 2011-02-07 | 6440.99     | 158.81            | 40.56         |
+| 21623      | VINTAGE UNION JACK MEMOBOARD        | 2010-12-07 | 6431.04     | 158.81            | 40.50         |
+| 21108      | FAIRY CAKE FLANNEL ASSORTED COLOUR  | 2011-01-11 | 6585.30     | 164.81            | 39.96         |
+| 21108      | FAIRY CAKE FLANNEL ASSORTED COLOUR  | 2011-04-18 | 6562.35     | 164.81            | 39.82         |
+| 23285      | PINK VINTAGE SPOT BEAKER            | 2011-09-20 | 2099.52     | 53.47             | 39.26         |
+| 21175      | GIN AND TONIC DIET METAL SIGN       | 2011-01-11 | 3836.80     | 98.89             | 38.80         |
+| 21873      | IF YOU CAN'T STAND THE HEAT MUG     | 2011-09-20 | 923.52      | 24.00             | 38.47         |
+| 82484      | WOOD BLACK BOARD ANT WHITE FINISH   | 2010-12-07 | 5200.23     | 136.28            | 38.16         |
+| 22117      | METAL SIGN HER DINNER IS SERVED     | 2011-09-20 | 2411.30     | 63.38             | 38.05         |
+| 84950      | ASSORTED COLOUR T-LIGHT HOLDER      | 2010-12-02 | 1003.20     | 26.91             | 37.29         |
+| 22722      | SET OF 6 SPICE TINS PANTRY DESIGN   | 2011-09-20 | 3932.60     | 106.93            | 36.78         |
+| 48129      | DOORMAT TOPIARY                     | 2011-09-15 | 1465.60     | 40.03             | 36.61         |
+| 21896      | POTTING SHED TWINE                  | 2011-03-24 | 1038.90     | 28.40             | 36.58         |
+| 21175      | GIN AND TONIC DIET METAL SIGN       | 2011-04-18 | 3525.74     | 98.89             | 35.65         |
+| 22507      | MEMO BOARD RETROSPOT  DESIGN        | 2011-09-20 | 2171.10     | 61.14             | 35.51         |
+| 48185      | DOORMAT FAIRY CAKE                  | 2011-01-11 | 4554.30     | 129.99            | 35.04         |
+| 21381      | MINI WOODEN HAPPY BIRTHDAY GARLAND  | 2011-01-11 | 835.20      | 23.97             | 34.84         |
++------------+-------------------------------------+------------+-------------+-------------------+---------------+
+  ... 22845 more rows
+
+========================================================================
+  Q20: View STORE_QUARTERLY_SALES
+========================================================================
+  OK: DROP VIEW IF EXISTS STORE_QUARTERLY_SALES
+  OK: CREATE VIEW STORE_QUARTERLY_SALES AS
+  rows: 25   (2599 ms)
++---------------------+---------+------------+-------------+
+| store_name          | year_no | quarter_no | total_sales |
++---------------------+---------+------------+-------------+
+| Birmingham Bullring | 2010    | 4          | 22953.84    |
+| Birmingham Bullring | 2011    | 1          | 61171.07    |
+| Birmingham Bullring | 2011    | 2          | 102811.11   |
+| Birmingham Bullring | 2011    | 3          | 140330.31   |
+| Birmingham Bullring | 2011    | 4          | 304777.35   |
+| Edinburgh Princes   | 2010    | 4          | 56587.58    |
+| Edinburgh Princes   | 2011    | 1          | 152386.83   |
+| Edinburgh Princes   | 2011    | 2          | 179416.10   |
+| Edinburgh Princes   | 2011    | 3          | 249332.77   |
+| Edinburgh Princes   | 2011    | 4          | 235253.60   |
+| London Bridge       | 2010    | 4          | 22406.93    |
+| London Bridge       | 2011    | 1          | 94303.53    |
+| London Bridge       | 2011    | 2          | 89426.57    |
+| London Bridge       | 2011    | 3          | 106911.51   |
+| London Bridge       | 2011    | 4          | 150090.93   |
+| Manchester Arndale  | 2010    | 4          | 72497.27    |
+| Manchester Arndale  | 2011    | 1          | 145855.34   |
+| Manchester Arndale  | 2011    | 2          | 176425.84   |
+| Manchester Arndale  | 2011    | 3          | 212375.37   |
+| Manchester Arndale  | 2011    | 4          | 260907.98   |
+| Online              | 2010    | 4          | 398268.27   |
+| Online              | 2011    | 1          | 1158366.38  |
+| Online              | 2011    | 2          | 1260928.99  |
+| Online              | 2011    | 3          | 1489323.33  |
+| Online              | 2011    | 4          | 1768299.10  |
++---------------------+---------+------------+-------------+

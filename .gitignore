@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+
+# Word / Office lock and temp files
+~$*
+~WRL*.tmp
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

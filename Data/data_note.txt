@@ -1,0 +1,38 @@
+DATA NOTE
+=========
+Source   : Chen, D., Sain, S. L., and Guo, K. Online Retail. UCI Machine Learning Repository.
+           https://archive.ics.uci.edu/dataset/352/online+retail
+Downloaded: 2026-11-03   (file: online_retail.xlsx)
+
+Cleaning rules (spec Sec. 3): drop cancellations (transaction_id starts with 'C');
+keep quantity > 0, unit_price > 0 and a present customer_id. Nothing else is dropped.
+  transactions before cleaning : 541909
+  cancellation rows            : 9288
+  transactions after cleaning  : 397884
+
+sales_mode rule (per shopping cart / transaction_id): int(MD5(transaction_id)[:8], 16) % 10
+  remainder 0-6 -> online (sales_mode 0), 7-9 -> physical store (sales_mode 1)
+  carts: 18532 total, 12971 online (69.99%), 5561 physical (30.01%)
+  rows : 278740 online (70.06%), 119144 physical (29.94%)
+
+Master data (deterministic: stable(text, n) = int(MD5(text)[:8], 16) % n, no random numbers)
+  customer master : 4338 tuples = 9 partitions of 500
+  product master  : 3665 tuples = 8 partitions of 500
+  stores          : 5 fixed stores (store_list.csv)
+  gender          : stable(customer_id, 2)            Male, Female
+  age_group       : stable(customer_id+"age", 7)      0-17,18-25,26-35,36-45,46-50,51-55,55+
+  occupation      : stable(customer_id+"occ", 10)     Student..Other
+  city_category   : stable(customer_id+country, 3)    A, B, C (country of first cleaned transaction)
+  stay years      : stable(customer_id+"stay", 5)     0, 1, 2, 3, 4+
+  marital_status  : stable(customer_id+"mar", 2)      Single, Married
+  product_name    : longest cleaned Description for the product_id (UNKNOWN if none)
+  product_category: stable(product_id+"cat", 10)      Home Decor..Other
+  supplier        : stable(product_id, 5)             SUP01..SUP05
+  store           : online cart -> store 1 (Online, Web);
+                    store cart  -> 2 + int(MD5(transaction_id)[:8], 16) % 4
+
+Periodic data: sorted by event_time and cut into 48 groups
+  smallest group : 2482 transactions
+  largest group  : 2483 transactions
+
+Files: online_sales_stream.csv, customer_master_data.csv, product_master_data.csv, store_list.csv
