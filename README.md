@@ -1,6 +1,13 @@
 # Retail data warehouse with MESHJOIN: 397,884 sales loaded, none lost
 
-A MySQL star-schema warehouse fed by a multi-threaded Python ETL. An online sales stream and hourly store batches are joined with customer and product master data using **MESHJOIN**, an algorithm that joins a fast stream to a large on-disk table with bounded memory, then analysed with 20 OLAP queries.
+**A streaming ETL that enriches every sale and loads a MySQL star schema without holding the lookup tables in memory.**
+
+| | |
+|---|---|
+| **Problem** | Sales must reach the warehouse soon after they happen, each needing customer and product details from tables assumed too large for memory, even when arrivals spike. |
+| **Solution** | A multi-threaded Python ETL using the MESHJOIN algorithm, parking store batches on disk during overload, plus a star schema and 20 OLAP queries. |
+| **Result** | **397,884 of 397,884 rows loaded in a clean run.** The analysis also found two cancelled orders inflating revenue by 2.8%. |
+| **My role** | Course project (data warehousing), submitted by me. |
 
 ![Monthly revenue](docs/images/monthly_revenue.png)
 
