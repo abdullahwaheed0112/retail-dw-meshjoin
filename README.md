@@ -150,6 +150,7 @@ Data/                      source file (UCI) and generated CSVs
 docs/run-guide.md          every option and component in detail
 docs/images/               charts
 Project-Report/            course report
+LICENSE                    MIT, code only
 ```
 
 ## Tech stack
@@ -158,4 +159,4 @@ Python (threading, pandas), MySQL 8.0 (star schema, window functions, `ROLLUP`),
 
 ## My role and contact
 
-Course project for DS3003/DS3004 (data warehousing), submitted by me. No licence file is included for the code; the dataset is CC BY 4.0 as credited above. Contact: [github.com/abdullahwaheed0112](https://github.com/abdullahwaheed0112).
+Course project for DS3003/DS3004 (data warehousing), submitted by me. The code is under the [MIT licence](LICENSE); the dataset is CC BY 4.0 as credited above. The course report is not covered by the MIT licence. Contact: [github.com/abdullahwaheed0112](https://github.com/abdullahwaheed0112).
