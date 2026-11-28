@@ -1,4 +1,6 @@
- # ReadMe – Near-Real-Time and Periodic DW with MESHJOIN
+# Run guide: details of every step
+
+Paths in this guide are relative to the repository root. Overview and results: [README](../README.md).
 
 DS3003 & DS3004 Practical Project (Fall 2026)
 
